@@ -1,76 +1,131 @@
 @tailwind base;
-  @tailwind components;
-  @tailwind utilities;
+@tailwind components;
+@tailwind utilities;
 
-  @layer base {
-    :root {
-      --background: 0 0% 100%;
-      --foreground: 222.2 84% 4.9%;
-
-      --card: 0 0% 100%;
-      --card-foreground: 222.2 84% 4.9%;
-
-      --popover: 0 0% 100%;
-      --popover-foreground: 222.2 84% 4.9%;
-
-      --primary: 222.2 47.4% 11.2%;
-      --primary-foreground: 210 40% 98%;
-
-      --secondary: 210 40% 96.1%;
-      --secondary-foreground: 222.2 47.4% 11.2%;
-
-      --muted: 210 40% 96.1%;
-      --muted-foreground: 215.4 16.3% 46.9%;
-
-      --accent: 210 40% 96.1%;
-      --accent-foreground: 222.2 47.4% 11.2%;
-
-      --destructive: 0 84.2% 60.2%;
-      --destructive-foreground: 210 40% 98%;
-
-      --border: 214.3 31.8% 91.4%;
-      --input: 214.3 31.8% 91.4%;
-      --ring: 222.2 84% 4.9%;
-
-      --radius: 0.5rem;
-    }
-
-    .dark {
-      --background: 222.2 84% 4.9%;
-      --foreground: 210 40% 98%;
-
-      --card: 222.2 84% 4.9%;
-      --card-foreground: 210 40% 98%;
-
-      --popover: 222.2 84% 4.9%;
-      --popover-foreground: 210 40% 98%;
-
-      --primary: 210 40% 98%;
-      --primary-foreground: 222.2 47.4% 11.2%;
-
-      --secondary: 217.2 32.6% 17.5%;
-      --secondary-foreground: 210 40% 98%;
-
-      --muted: 217.2 32.6% 17.5%;
-      --muted-foreground: 215 20.2% 65.1%;
-
-      --accent: 217.2 32.6% 17.5%;
-      --accent-foreground: 210 40% 98%;
-
-      --destructive: 0 62.8% 30.6%;
-      --destructive-foreground: 210 40% 98%;
-
-      --border: 217.2 32.6% 17.5%;
-      --input: 217.2 32.6% 17.5%;
-      --ring: 212.7 26.8% 83.9%;
-    }
+@layer base {
+  :root {
+    --background: 150 24% 96%;
+    --foreground: 165 50% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 165 50% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 165 50% 10%;
+    --primary: 162 82% 23%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 152 26% 90%;
+    --secondary-foreground: 165 50% 12%;
+    --muted: 152 26% 90%;
+    --muted-foreground: 163 15% 33%;
+    --accent: 152 26% 90%;
+    --accent-foreground: 165 50% 12%;
+    --destructive: 0 72% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 154 18% 83%;
+    --input: 158 10% 50%;
+    --ring: 162 82% 23%;
+    --radius: 0.75rem;
   }
 
-  @layer base {
-    * {
-      @apply border-border;
+  .dark {
+    --background: 166 42% 6%;
+    --foreground: 150 24% 94%;
+    --card: 165 34% 10%;
+    --card-foreground: 150 24% 94%;
+    --popover: 165 34% 10%;
+    --popover-foreground: 150 24% 94%;
+    --primary: 157 60% 60%;
+    --primary-foreground: 166 55% 8%;
+    --secondary: 164 28% 15%;
+    --secondary-foreground: 150 24% 94%;
+    --muted: 164 28% 15%;
+    --muted-foreground: 154 12% 71%;
+    --accent: 164 28% 15%;
+    --accent-foreground: 150 24% 94%;
+    --destructive: 0 72% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 163 20% 22%;
+    --input: 160 12% 46%;
+    --ring: 157 60% 60%;
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid hsl(var(--ring));
+    outline-offset: 3px;
+  }
+  .bg-side :focus-visible {
+    outline-color: theme("colors.coral");
+  }
+}
+
+@layer components {
+  .section {
+    @apply py-14 md:py-20;
+  }
+  .heading {
+    @apply font-display text-3xl font-extrabold tracking-tight md:text-[2.6rem] md:leading-tight;
+  }
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-3 font-semibold transition-colors;
+  }
+  .project:target {
+    outline: 3px solid hsl(var(--primary));
+    outline-offset: 4px;
+  }
+
+  /* The frame that turns from a browser window into a phone */
+  .demo {
+    width: 100%;
+    height: 320px;
+    border-radius: 18px;
+    transition:
+      width 0.7s cubic-bezier(0.65, 0, 0.2, 1),
+      height 0.7s cubic-bezier(0.65, 0, 0.2, 1),
+      border-radius 0.7s ease;
+  }
+  .demo[data-view="app"] {
+    width: 290px;
+    height: 540px;
+    border-radius: 42px;
+  }
+  .demo-content {
+    animation: demo-in 0.5s 0.25s ease-out backwards;
+  }
+  /* Phones are too narrow for a real desktop view, so show it zoomed out */
+  @media (max-width: 639px) {
+    .demo[data-view="web"] {
+      height: 200px;
     }
-    body {
-      @apply bg-background text-foreground;
+    .demo[data-view="web"] .demo-content {
+      zoom: 0.52;
     }
   }
+}
+
+@keyframes demo-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .demo {
+    transition: none;
+  }
+  .demo-content {
+    animation: none;
+  }
+}

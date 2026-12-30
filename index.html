@@ -2,18 +2,33 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b2b24" />
+
+    <title>Ajay Makwana | React.js, TypeScript & Capacitor Developer, Ahmedabad</title>
+    <meta name="description" content="Ajay Makwana builds web and mobile apps with React.js, TypeScript and Capacitor in Ahmedabad, and has nine Flutter apps on Google Play." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ajay Makwana | React.js, TypeScript & Capacitor Developer" />
+    <meta property="og:description" content="Web and mobile apps from one React codebase, plus nine Flutter apps on Google Play." />
 
     <meta name="google-site-verification" content="A8bzrQqd6vIH2qF1sORq0RUVscNhWnWIxD5EFh4XAtE" />
-    <!-- Google Search Console Verification -->
-    <!-- <meta name="google-site-verification" content="YOUR_VERIFICATION_CODE" /> -->
 
-    <title>Vite + React + TS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800;900&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Theme before first paint, so dark mode does not flash white -->
+    <script>
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem("theme"); } catch (e) {}
+        var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", dark);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <script src="https://api.tempolabs.ai/proxy-asset?url=https://storage.googleapis.com/tempo-public-assets/error-handling.js"></script>
   </body>
 </html>

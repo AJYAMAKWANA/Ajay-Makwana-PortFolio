@@ -17,7 +17,14 @@ module.exports = {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ['"Red Hat Text"', "system-ui", "sans-serif"],
+        display: ['"Red Hat Display"', "system-ui", "sans-serif"],
+      },
       colors: {
+        // Dark green used by the sidebar and mobile bars in both themes
+        side: "#0b2b24",
+        coral: "#ff8566",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

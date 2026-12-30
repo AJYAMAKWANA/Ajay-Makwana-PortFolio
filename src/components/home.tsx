@@ -1,206 +1,199 @@
-import React from "react";
-import { motion } from "framer-motion";
-import HeroSection from "./HeroSection";
-import SkillsSection from "./SkillsSection";
-import ProjectShowcase from "./ProjectShowcase";
-import ContactSection from "./ContactSection";
-import { Linkedin, Github, Twitter, Instagram } from "lucide-react";
+import { useEffect, useState } from "react";
+import {
+  Atom,
+  Briefcase,
+  Home as HomeIcon,
+  Mail,
+  Moon,
+  Smartphone,
+  Sun,
+  User,
+  Wrench,
+} from "lucide-react";
+import { Toaster } from "@/components/ui/toaster";
+import { profile } from "@/data/portfolio";
 import AboutSection from "./AboutSection";
+import ContactSection from "./ContactSection";
+import ExperienceSection from "./ExperienceSection";
+import HeroSection from "./HeroSection";
+import ProjectShowcase from "./ProjectShowcase";
+import ReactWork from "./ReactWork";
+import SkillsSection from "./SkillsSection";
+import SocialLinks from "./SocialLinks";
+import WhatsAppIcon from "./WhatsAppIcon";
+
+// tab: also shown in the bottom bar on phones, where only five fit
+const navItems = [
+  { id: "home", label: "Home", icon: HomeIcon, tab: true },
+  { id: "projects", label: "Projects", icon: Atom, tab: true },
+  { id: "flutter", label: "Flutter apps", icon: Smartphone, tab: true },
+  { id: "skills", label: "Skills", icon: Wrench, tab: false },
+  { id: "experience", label: "Experience", icon: Briefcase, tab: true },
+  { id: "about", label: "About", icon: User, tab: false },
+  { id: "contact", label: "Contact", icon: Mail, tab: true },
+];
+
+const useActiveSection = () => {
+  const [active, setActive] = useState("home");
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((entry) => entry.isIntersecting && setActive(entry.target.id)),
+      { rootMargin: "-30% 0px -65% 0px" },
+    );
+    navItems.forEach(({ id }) => {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    });
+    return () => observer.disconnect();
+  }, []);
+  return active;
+};
+
+const Photo = ({ className }: { className: string }) => (
+  <span className={`block shrink-0 overflow-hidden ${className}`}>
+    <img
+      src={profile.photo}
+      alt="Ajay Makwana"
+      width={772}
+      height={1002}
+      className="h-full w-full scale-110 object-cover object-[50%_30%]"
+    />
+  </span>
+);
 
 const Home = () => {
-  const socialLinks = [
-    {
-      icon: <Linkedin className="h-5 w-5" />,
-      url: "https://www.linkedin.com/in/ajay-makwana-608510230/",
-      label: "LinkedIn",
-    },
-    {
-      icon: <Github className="h-5 w-5" />,
-      url: "https://gitlab.com/pdrs.yogesh.m/tradgo_user",
-      label: "GitHub",
-    },
-    {
-      icon: <Twitter className="h-5 w-5" />,
-      url: "https://x.com/makwana_aj1105",
-      label: "Twitter",
-    },
-    {
-      icon: <Instagram className="h-5 w-5" />,
-      url: "https://www.instagram.com/ajay_makwana____/",
-      label: "Instagram",
-    },
-  ];
+  const active = useActiveSection();
+  // index.html sets the class before first paint, from the saved choice or the system
+  const [dark, setDark] = useState(() =>
+    document.documentElement.classList.contains("dark"),
+  );
+
+  const toggleTheme = () => {
+    const next = !dark;
+    document.documentElement.classList.toggle("dark", next);
+    try {
+      localStorage.setItem("theme", next ? "dark" : "light");
+    } catch {
+      // Storage can be blocked; the theme still changes for this visit
+    }
+    setDark(next);
+  };
+
+  const themeLabel = dark ? "Use light theme" : "Use dark theme";
+  const ThemeIcon = dark ? Sun : Moon;
+
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100">
-      {/* Navigation */}
-      <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-md shadow-sm px-4 md:px-8 py-4">
-        <div className="max-w-7xl mx-auto flex justify-between items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-            className="text-xl font-bold text-primary"
-          >
-            Ajay Makwana
-          </motion.div>
-          <motion.ul
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, staggerChildren: 0.1 }}
-            className="hidden md:flex space-x-8"
-          >
-            {["Home", "About", "Skills", "Projects", "Contact"].map(
-              (item, index) => (
-                <motion.li
-                  key={index}
-                  whileHover={{ scale: 1.05 }}
-                  className="cursor-pointer hover:text-primary transition-colors"
+    <div className="lg:pl-[280px]">
+      {/* Desktop: fixed sidebar */}
+      <aside className="fixed inset-y-0 left-0 hidden w-[280px] flex-col overflow-y-auto bg-side p-6 text-white lg:flex">
+        <Photo className="h-28 w-28 rounded-3xl" />
+        <p className="mt-4 font-display text-2xl font-extrabold leading-tight">{profile.name}</p>
+        <p className="mt-1 text-sm text-white/80">{profile.role}</p>
+        <nav className="my-5" aria-label="Main">
+          <ul>
+            {navItems.map(({ id, label, icon: Icon }) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  aria-current={active === id ? "true" : undefined}
+                  className={`flex min-h-11 items-center gap-3 rounded-xl px-3 font-medium transition-colors ${
+                    active === id ? "bg-white/15 text-coral" : "hover:bg-white/10"
+                  }`}
                 >
-                  <a href={`#${item.toLowerCase()}`}>{item}</a>
-                </motion.li>
-              ),
-            )}
-          
-          </motion.ul>
-          <motion.button
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            whileHover={{ scale: 1.05 }}
-            className="md:hidden text-gray-700"
-            aria-label="Menu"
+                  <Icon className="h-5 w-5" aria-hidden />
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="mt-auto">
+          <a
+            href={profile.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn w-full bg-[#25d366] text-side hover:bg-[#1fbd5a]"
           >
-            <svg
-              xmlns=""
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+            <WhatsAppIcon className="h-5 w-5" />
+            WhatsApp me
+          </a>
+          <div className="mt-4 flex justify-between">
+            <SocialLinks className="!gap-0" linkClass="hover:bg-white/10" />
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={themeLabel}
+              title={themeLabel}
+              className="grid h-11 w-11 place-items-center rounded-xl hover:bg-white/10"
             >
-              <line x1="3" y1="12" x2="21" y2="12"></line>
-              <line x1="3" y1="6" x2="21" y2="6"></line>
-              <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
-          </motion.button>
+              <ThemeIcon className="h-5 w-5" aria-hidden />
+            </button>
+          </div>
         </div>
+      </aside>
+
+      {/* Phone and tablet: app-style top bar and bottom tabs */}
+      <header className="sticky top-0 z-40 flex h-16 items-center gap-3 bg-side px-4 text-white lg:hidden">
+        <Photo className="h-10 w-10 rounded-xl" />
+        <p className="mr-auto font-display text-lg font-extrabold">{profile.name}</p>
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label={themeLabel}
+          className="grid h-11 w-11 place-items-center rounded-xl"
+        >
+          <ThemeIcon className="h-5 w-5" aria-hidden />
+        </button>
+        <a
+          href={profile.whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat on WhatsApp"
+          className="grid h-11 w-11 place-items-center rounded-xl bg-[#25d366] text-side"
+        >
+          <WhatsAppIcon className="h-6 w-6" />
+        </a>
+      </header>
+      <nav
+        aria-label="Main"
+        className="fixed inset-x-0 bottom-0 z-40 bg-side pb-[env(safe-area-inset-bottom)] text-white lg:hidden"
+      >
+        <ul className="mx-auto flex max-w-lg">
+          {navItems
+            .filter((item) => item.tab)
+            .map(({ id, label, icon: Icon }) => (
+              <li key={id} className="flex-1">
+                <a
+                  href={`#${id}`}
+                  aria-current={active === id ? "true" : undefined}
+                  className={`flex h-16 flex-col items-center justify-center gap-1 text-xs font-medium ${
+                    active === id ? "text-coral" : "text-white/85"
+                  }`}
+                >
+                  <Icon className="h-5 w-5" aria-hidden />
+                  {label.replace(" apps", "")}
+                </a>
+              </li>
+            ))}
+        </ul>
       </nav>
 
-      {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 md:px-8">
-        {/* Hero Section */}
-        <section id="home" className="py-12 md:py-20">
+      <div className="mx-auto max-w-[960px] px-5 md:px-10">
+        <main>
           <HeroSection />
-        </section>
-
-        {/* About Section */}
-        <section id="about" className="py-12 md:py-20">
+          <ReactWork />
+          <ProjectShowcase />
+          <SkillsSection />
+          <ExperienceSection />
           <AboutSection />
-        </section>
-
-        {/* Skills Section */}
-        <section id="skills" className="py-12 md:py-0">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-          >
-            {/* <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
-              My Skills
-            </h2> */}
-            <SkillsSection />
-          </motion.div>
-        </section>
-
-        {/* Projects Section */}
-        <section id="projects" className="py-12 md:py-0">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-          >
-            {/* <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
-              My Projects
-            </h2> */}
-            <ProjectShowcase />
-          </motion.div>
-        </section>
-
-        {/* Contact Section */}
-        <section id="contact" className="py-12 md:py-20">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-          >
-            {/* <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
-              Get In Touch
-            </h2> */}
-            <ContactSection />
-          </motion.div>
-        </section>
-      </main>
-
-      {/* Footer */}
-      <footer className="bg-gray-900 text-white py-8">
-        <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <div className="mb-4 md:mb-0">
-              <p className="text-lg font-semibold">Ajay Makwana</p>
-              <p className="text-gray-400">Flutter Developer</p>
-            </div>
-            <div className="flex space-x-4">
-              {socialLinks.map((social, index) => (
-                <motion.a
-                  key={index}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-full bg-primary/10 hover:bg-primary/20 transition-colors"
-                  whileHover={{ scale: 1.1 }}
-                  aria-label={social.label}
-                >
-                  {social.icon}
-                </motion.a>
-              ))}
-            </div>
-          </div>
-          <div className="mt-8 text-center text-gray-400 text-sm">
-            <p>
-              &copy; {new Date().getFullYear()} Ajay Makwana. All rights
-              reserved.
-            </p>
-          </div>
-        </div>
-      </footer>
-
-      {/* Scroll to top button */}
-      <motion.button
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        className="fixed bottom-8 right-8 bg-primary text-white p-3 rounded-full shadow-lg hover:bg-primary/90 transition-colors"
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        aria-label="Scroll to top"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <polyline points="18 15 12 9 6 15"></polyline>
-        </svg>
-      </motion.button>
+          <ContactSection />
+        </main>
+        <footer className="border-t pb-24 pt-6 text-muted-foreground lg:pb-8">
+          &copy; {new Date().getFullYear()} {profile.name}
+        </footer>
+      </div>
+      <Toaster />
     </div>
   );
 };
