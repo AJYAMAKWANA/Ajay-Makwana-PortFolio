@@ -5,7 +5,8 @@ const ProjectShowcase = () => (
   <section id="flutter" className="section">
     <h2 className="heading">Flutter apps on Google Play</h2>
     <p className="mt-3 max-w-[58ch] text-lg text-muted-foreground">
-      Three years of Flutter work that you can install and try today.
+      Apps I worked on during three years of Flutter. You can install and try them
+      today.
     </p>
     {projectGroups.map((group) => (
       <div key={group.name} className="mt-10">
@@ -22,7 +23,17 @@ const ProjectShowcase = () => (
                   loading="lazy"
                   className="h-16 w-16 shrink-0 rounded-2xl border bg-white object-cover"
                 />
-                <h4 className="text-lg font-bold leading-tight">{project.title}</h4>
+                <div>
+                  <h4 className="text-lg font-bold leading-tight">{project.title}</h4>
+                  {project.downloads && (
+                    <p className="mt-1 font-semibold text-primary">
+                      {project.downloads} downloads
+                    </p>
+                  )}
+                  <p className="mt-0.5 text-sm text-muted-foreground">
+                    {project.period ?? `Released ${project.released}`}
+                  </p>
+                </div>
               </div>
               <p className="mt-4 leading-relaxed text-muted-foreground">{project.description}</p>
               <details className="group mt-3">

@@ -11,7 +11,8 @@ const HeroSection = () => (
     <p className="mt-5 max-w-[58ch] text-lg leading-relaxed text-muted-foreground">
       I'm Ajay, a React.js and TypeScript developer at {profile.company} in
       Ahmedabad. With Capacitor, my websites become mobile apps too. Before
-      this I built nine Flutter apps, all on Google Play.
+      this I worked on nine Flutter apps on Google Play, one with over 10 million
+      downloads.
     </p>
     <div className="mt-7 flex flex-wrap gap-3">
       <a href="#projects" className="btn bg-primary text-primary-foreground hover:bg-primary/85">

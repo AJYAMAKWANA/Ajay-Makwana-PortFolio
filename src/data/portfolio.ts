@@ -50,6 +50,7 @@ export interface ReactProject {
   id: string;
   title: string;
   kind: string;
+  period: string;
   description: string;
   /** Who uses it, on what, and what they can do there */
   parts: { name: string; platforms: ("Web" | "App")[]; detail: string }[];
@@ -64,6 +65,7 @@ export const reactProjects: ReactProject[] = [
     id: "officeguru",
     title: "OfficeGuru",
     kind: "HR and employee management",
+    period: "September 2025 to March 2026",
     description:
       "Runs a company's daily HR work, from attendance to salary. The website and the Android app come from the same React code.",
     parts: [
@@ -94,6 +96,7 @@ export const reactProjects: ReactProject[] = [
     id: "skylite",
     title: "SkyLite Hotel",
     kind: "Hotel booking platform",
+    period: "March 2026 to present",
     description:
       "Guests reserve a room online and pay at the hotel, hotels run their bookings, and the company oversees the whole network. Built as part of a team.",
     parts: [
@@ -124,6 +127,7 @@ export const reactProjects: ReactProject[] = [
     id: "yatrago",
     title: "YatraGo",
     kind: "B2B tour marketplace",
+    period: "November 2026 to present",
     description:
       "Travel agents ask suppliers for tour rates, compare the offers and book, all in one place.",
     parts: [
@@ -168,7 +172,7 @@ export const experience = [
     company: "PDRS Multitrade Pvt. Ltd.",
     period: "July 2022 to May 2025",
     points: [
-      "Built recharge, payment, healthcare and attendance apps in Flutter with GetX.",
+      "Worked on nine recharge, payment, healthcare and attendance apps in Flutter with GetX, two of them with over 5 million downloads each.",
       "Integrated native SDKs for payments, AEPS and KYC.",
       "Handled Play Store releases, from build and versioning to updates.",
     ],
@@ -188,6 +192,12 @@ export interface Project {
   label: string;
   description: string;
   features: string[];
+  /** When I worked on it; the release date is shown when this is missing */
+  period?: string;
+  /** First release on Google Play */
+  released: string;
+  /** Google Play download count, checked December 2026 */
+  downloads?: string;
   url: string;
   icon: string;
 }
@@ -209,6 +219,9 @@ export const projectGroups: { name: string; projects: Project[] }[] = [
           "Gift cards and online shopping",
           "Native third-party SDK integration",
         ],
+        period: "July 2022 to May 2025",
+        released: "February 2022",
+        downloads: "5M+",
         url: playStore("com.tradgo"),
         icon: asset("images/tradgo.webp"),
       },
@@ -223,6 +236,8 @@ export const projectGroups: { name: string; projects: Project[] }[] = [
           "Payment requests with history and status",
           "Mobile, DTH and data card recharge",
         ],
+        released: "July 2023",
+        downloads: "10K+",
         url: playStore("com.new_tradgo_distributor"),
         icon: asset("images/tradgo_distributor.webp"),
       },
@@ -238,6 +253,9 @@ export const projectGroups: { name: string; projects: Project[] }[] = [
           "Refer and earn",
           "24x7 live chat support",
         ],
+        period: "November 2023 to May 2025",
+        released: "November 2022",
+        downloads: "10M+",
         url: playStore("com.FreeRechargeApp"),
         icon: asset("images/mobile_recharge_commision.webp"),
       },
@@ -252,6 +270,7 @@ export const projectGroups: { name: string; projects: Project[] }[] = [
           "Electricity, water, gas and broadband bills",
           "Receipts for completed payments",
         ],
+        released: "April 2024",
         url: playStore("com.newRechargeInfotech"),
         icon: asset("images/recharge_infotech.webp"),
       },
@@ -266,6 +285,7 @@ export const projectGroups: { name: string; projects: Project[] }[] = [
           "Postpaid, DTH and utility bills",
           "Instant cashback",
         ],
+        released: "August 2024",
         url: playStore("com.zapptech"),
         icon: asset("images/zeptech.webp"),
       },
@@ -286,6 +306,7 @@ export const projectGroups: { name: string; projects: Project[] }[] = [
           "Live order tracking and refill reminders",
           "Payment by UPI, card or wallet",
         ],
+        released: "February 2025",
         url: playStore("com.doctorplusmedicare"),
         icon: asset("images/helth_care.webp"),
       },
@@ -300,6 +321,7 @@ export const projectGroups: { name: string; projects: Project[] }[] = [
           "Instant confirmation and reminders",
           "Simple interface for all age groups",
         ],
+        released: "July 2024",
         url: playStore("com.mdocfinder"),
         icon: asset("images/doctor4you.webp"),
       },
@@ -319,6 +341,9 @@ export const projectGroups: { name: string; projects: Project[] }[] = [
           "Nearby service discovery",
           "Direct contact between customer and provider",
         ],
+        period: "September 2022 to July 2024",
+        released: "November 2022",
+        downloads: "50K+",
         url: playStore("com.tradgobusiness"),
         icon: asset("images/tradgo_business.webp"),
       },
@@ -334,6 +359,7 @@ export const projectGroups: { name: string; projects: Project[] }[] = [
           "Employee, supervisor and admin roles",
           "Monthly and yearly reports for payroll",
         ],
+        released: "September 2024",
         url: playStore("com.pdrs_Attendance"),
         icon: asset("images/pdrs_attendance.webp"),
       },

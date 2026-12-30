@@ -30,6 +30,7 @@ const ReactWork = () => (
                 {project.title}
               </h3>
               <p className="font-medium">{project.kind}</p>
+              <p>{project.period}</p>
               <p className="mt-3 max-w-[60ch] text-lg leading-relaxed">{project.description}</p>
             </div>
           </header>
