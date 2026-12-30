@@ -1,10 +1,6 @@
 import { profile } from "@/data/portfolio";
 
 const facts = [
-  {
-    term: "Education",
-    detail: `${profile.education.degree}, ${profile.education.college}, ${profile.education.university} (${profile.education.period})`,
-  },
   { term: "Certificate", detail: profile.certification },
   { term: "Strengths", detail: profile.strengths.join(", ") },
   { term: "Languages", detail: profile.languages.join(", ") },
@@ -26,7 +22,20 @@ const AboutSection = () => (
         towards full-stack development.
       </p>
     </div>
-    <dl className="mt-8 divide-y border-y">
+    <h3 className="mt-10 font-display text-2xl font-bold">Education</h3>
+    <ul className="mt-4 divide-y border-y">
+      {profile.education.map(({ title, place, period }) => (
+        <li key={title} className="grid gap-x-8 gap-y-1 py-4 md:grid-cols-[170px_1fr]">
+          <span className="text-muted-foreground md:pt-0.5">{period}</span>
+          <div>
+            <p className="font-bold">{title}</p>
+            <p className="text-muted-foreground">{place}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <h3 className="mt-10 font-display text-2xl font-bold">More about me</h3>
+    <dl className="mt-4 divide-y border-y">
       {facts.map(({ term, detail }) => (
         <div key={term} className="grid gap-x-8 gap-y-1 py-4 md:grid-cols-[170px_1fr]">
           <dt className="font-bold">{term}</dt>

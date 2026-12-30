@@ -21,12 +21,13 @@ const SkillsSection = () => (
     </dl>
     <div className="mt-8 rounded-3xl bg-side p-7 text-white md:p-9">
       <h3 className="font-display text-2xl font-extrabold md:text-3xl">
-        I work with Claude AI every day
+        I build with AI tools every day
       </h3>
       <p className="mt-3 max-w-[64ch] text-lg leading-relaxed">
-        I use Claude Code to plan features, write and refactor code, track down
-        bugs and test screens. It lets me take a feature from idea to a working
-        web and mobile screen much faster.
+        Claude Code is my main one, along with Cursor, Google Antigravity and
+        OpenAI Codex. I use them to plan features, write and refactor code,
+        track down bugs and test screens, so an idea becomes a working web and
+        mobile screen much faster.
       </p>
     </div>
   </section>

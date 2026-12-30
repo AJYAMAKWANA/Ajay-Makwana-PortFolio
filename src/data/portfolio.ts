@@ -20,12 +20,23 @@ export const profile = {
   strengths: ["Communication", "Problem solving", "Public speaking"],
   certification: "Introduction to Flutter, Simplilearn SkillUP (June 2026)",
   hobbies: ["Travelling", "Learning new technology", "Cricket"],
-  education: {
-    degree: "BSc",
-    college: "M.P. Shah Arts & Science College",
-    university: "Saurashtra University",
-    period: "2020 to 2023",
-  },
+  education: [
+    {
+      title: "BSC",
+      place: "M.P. Shah Arts & Science College, Saurashtra University",
+      period: "2020 to 2023",
+    },
+    {
+      title: "HSC (12th standard)",
+      place: "Shree Darshan Vidhyalaya, Surendranagar",
+      period: "2020",
+    },
+    {
+      title: "SSC (10th standard)",
+      place: "Shree Darshan Vidhyalaya, Surendranagar",
+      period: "2018",
+    },
+  ],
 };
 
 export const links = {
@@ -149,7 +160,7 @@ export const experience = [
     points: [
       "Build web apps in React.js and TypeScript, and ship the same code to Android with Capacitor.",
       "Connect native phone features such as camera, location and push notifications.",
-      "Use Claude AI for planning, coding, debugging and testing.",
+      "Use AI tools such as Claude Code and Cursor for planning, coding, debugging and testing.",
     ],
   },
   {
@@ -346,7 +357,11 @@ export const skillGroups = [
     skills: ["REST APIs", "Axios", "Firebase", "Push notifications", "SQLite"],
   },
   {
-    name: "Tools",
-    skills: ["Claude Code", "Git", "Android Studio", "VS Code", "Postman"],
+    name: "AI tools",
+    skills: ["Claude Code", "Cursor", "Google Antigravity", "OpenAI Codex"],
+  },
+  {
+    name: "Other tools",
+    skills: ["Git", "Android Studio", "VS Code", "Postman"],
   },
 ];
