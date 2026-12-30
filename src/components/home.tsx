@@ -16,6 +16,7 @@ import AboutSection from "./AboutSection";
 import ContactSection from "./ContactSection";
 import ExperienceSection from "./ExperienceSection";
 import HeroSection from "./HeroSection";
+import Photo from "./Photo";
 import ProjectShowcase from "./ProjectShowcase";
 import ReactWork from "./ReactWork";
 import SkillsSection from "./SkillsSection";
@@ -50,20 +51,17 @@ const useActiveSection = () => {
   return active;
 };
 
-const Photo = ({ className }: { className: string }) => (
-  <span className={`block shrink-0 overflow-hidden ${className}`}>
-    <img
-      src={profile.photo}
-      alt="Ajay Makwana"
-      width={772}
-      height={1002}
-      className="h-full w-full scale-110 object-cover object-[50%_30%]"
-    />
-  </span>
-);
-
 const Home = () => {
   const active = useActiveSection();
+  // On phones the first screen shows a large photo and name, so the top bar
+  // only repeats them after scrolling past
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 150);
+    update();
+    addEventListener("scroll", update, { passive: true });
+    return () => removeEventListener("scroll", update);
+  }, []);
   // index.html sets the class before first paint, from the saved choice or the system
   const [dark, setDark] = useState(() =>
     document.documentElement.classList.contains("dark"),
@@ -134,9 +132,18 @@ const Home = () => {
       </aside>
 
       {/* Phone and tablet: app-style top bar and bottom tabs */}
-      <header className="sticky top-0 z-40 flex h-16 items-center gap-3 bg-side px-4 text-white lg:hidden">
-        <Photo className="h-10 w-10 rounded-xl" />
-        <p className="mr-auto font-display text-lg font-extrabold">{profile.name}</p>
+      <header className={`sticky top-0 z-40 flex h-16 items-center gap-3 px-4 text-white lg:hidden ${
+          scrolled ? "bg-side" : ""
+        }`}>
+        <div
+          aria-hidden={!scrolled}
+          className={`mr-auto flex items-center gap-3 transition-opacity duration-300 ${
+            scrolled ? "" : "opacity-0"
+          }`}
+        >
+          <Photo className="h-10 w-10 rounded-xl" />
+          <p className="font-display text-lg font-extrabold">{profile.name}</p>
+        </div>
         <button
           type="button"
           onClick={toggleTheme}
@@ -157,9 +164,9 @@ const Home = () => {
       </header>
       <nav
         aria-label="Main"
-        className="fixed inset-x-0 bottom-0 z-40 bg-side pb-[env(safe-area-inset-bottom)] text-white lg:hidden"
+        className="tab-bar fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-lg rounded-[1.6rem] bg-side p-1.5 text-white shadow-[0_12px_32px_-8px_rgba(5,25,20,0.6)] ring-1 ring-white/10 lg:hidden"
       >
-        <ul className="mx-auto flex max-w-lg">
+        <ul className="flex">
           {navItems
             .filter((item) => item.tab)
             .map(({ id, label, icon: Icon }) => (
@@ -167,8 +174,8 @@ const Home = () => {
                 <a
                   href={`#${id}`}
                   aria-current={active === id ? "true" : undefined}
-                  className={`flex h-16 flex-col items-center justify-center gap-1 text-xs font-medium ${
-                    active === id ? "text-coral" : "text-white/85"
+                  className={`flex h-14 flex-col items-center justify-center gap-1 rounded-[1.2rem] text-xs font-medium transition-colors ${
+                    active === id ? "bg-white/15 text-coral" : "text-white/85"
                   }`}
                 >
                   <Icon className="h-5 w-5" aria-hidden />
@@ -189,7 +196,7 @@ const Home = () => {
           <AboutSection />
           <ContactSection />
         </main>
-        <footer className="border-t pb-24 pt-6 text-muted-foreground lg:pb-8">
+        <footer className="border-t pb-28 pt-6 text-muted-foreground lg:pb-8">
           &copy; {new Date().getFullYear()} {profile.name}
         </footer>
       </div>

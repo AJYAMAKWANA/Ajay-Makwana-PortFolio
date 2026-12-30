@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Loader2, Send } from "lucide-react";
+import { Loader2, Mail, Phone, Send } from "lucide-react";
 import emailjs from "emailjs-com";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -69,11 +69,21 @@ const ContactSection = () => {
           href={profile.whatsapp}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn mt-6 bg-[#25d366] text-side hover:bg-[#1fbd5a]"
+          className="btn mt-6 w-full bg-[#25d366] text-side hover:bg-[#1fbd5a] sm:w-auto"
         >
           <WhatsAppIcon className="h-6 w-6" />
           WhatsApp {profile.phone}
         </a>
+        <div className="mt-3 grid grid-cols-2 gap-3 sm:hidden">
+          <a href={profile.phoneHref} className="btn border bg-card">
+            <Phone className="h-5 w-5 text-primary" aria-hidden />
+            Call
+          </a>
+          <a href={`mailto:${profile.email}`} className="btn border bg-card">
+            <Mail className="h-5 w-5 text-primary" aria-hidden />
+            Email
+          </a>
+        </div>
         <p className="mt-5">
           <a className="inline-block break-all py-1 text-lg font-semibold hover:text-primary" href={`mailto:${profile.email}`}>
             {profile.email}
@@ -102,7 +112,7 @@ const ContactSection = () => {
           <Label htmlFor="message" className="text-base">Message</Label>
           <Textarea id="message" name="message" required value={form.message} onChange={handleChange} className={`min-h-[150px] ${fieldClass}`} />
         </div>
-        <button type="submit" disabled={sending} className="btn bg-primary text-primary-foreground hover:bg-primary/85 disabled:opacity-60">
+        <button type="submit" disabled={sending} className="btn w-full bg-primary text-primary-foreground hover:bg-primary/85 disabled:opacity-60 sm:w-auto">
           {sending ? "Sending…" : "Send message"}
           {sending ? (
             <Loader2 className="h-5 w-5 animate-spin" aria-hidden />

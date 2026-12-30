@@ -70,7 +70,7 @@
 
 @layer components {
   .section {
-    @apply py-14 md:py-20;
+    @apply py-9 md:py-20;
   }
   .heading {
     @apply font-display text-3xl font-extrabold tracking-tight md:text-[2.6rem] md:leading-tight;
@@ -81,6 +81,17 @@
   .project:target {
     outline: 3px solid hsl(var(--primary));
     outline-offset: 4px;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* Keep the tab bar out of the way of the on-screen keyboard */
+  body:has(form :is(input, textarea):focus) .tab-bar {
+    display: none;
   }
 
   /* The frame that turns from a browser window into a phone */

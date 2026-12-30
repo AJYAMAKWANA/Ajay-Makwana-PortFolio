@@ -36,7 +36,10 @@ const items = {
 
 /** One small project browser, shown as a website or as a phone app. */
 const ResponsiveDemo = () => {
-  const [view, setView] = useState<View>("web");
+  // Phones start on the app view: a desktop window is tiny there
+  const [view, setView] = useState<View>(() =>
+    matchMedia("(max-width: 639px)").matches ? "app" : "web",
+  );
   const [tab, setTab] = useState<Tab>("react");
   const touched = useRef(false);
 

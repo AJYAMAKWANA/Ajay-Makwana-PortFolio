@@ -13,9 +13,8 @@ const ExperienceSection = () => (
             }`}
           />
           <h3 className="font-display text-2xl font-bold leading-tight">{job.role}</h3>
-          <p className="mt-1 text-muted-foreground">
-            <span className="font-semibold text-foreground">{job.company}</span>, {job.period}
-          </p>
+          <p className="mt-1 font-semibold">{job.company}</p>
+          <p className="text-muted-foreground">{job.period}</p>
           <ul className="mt-3 max-w-[66ch] list-disc space-y-1.5 pl-5 leading-relaxed marker:text-primary">
             {job.points.map((point) => (
               <li key={point}>{point}</li>
